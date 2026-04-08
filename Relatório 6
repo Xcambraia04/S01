@@ -1,0 +1,290 @@
+//exercicio 1
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Robo {
+private:
+    string modelo;
+    int versao;
+    float potenciaLaser;
+    int integridade;
+
+public:
+    // Construtor
+    Robo(string m, int v, float p, int i) {
+        modelo = m;
+        versao = v;
+        potenciaLaser = p;
+        integridade = i;
+    }
+
+    // Método disparar
+    void disparar(Robo &alvo) {
+        cout << "Robô " << modelo << " disparou contra o robô "
+             << alvo.modelo << "!" << endl;
+
+        alvo.integridade -= potenciaLaser;
+
+        if (alvo.integridade < 0) {
+            alvo.integridade = 0;
+        }
+    }
+
+    // Método para exibir status
+    void exibirStatus() const {
+        cout << "Modelo: " << modelo << endl;
+        cout << "Versão: " << versao << endl;
+
+      //exercicio 2
+      #include <iostream>
+#include <string>
+
+using namespace std;
+
+// Classe base
+class Pessoa {
+private:
+    string nome;
+    int idade;
+
+protected:
+    // Métodos protegidos para acesso pelas classes filhas
+    void setNome(string n) {
+        nome = n;
+    }
+
+    void setIdade(int i) {
+        idade = i;
+    }
+
+    string getNome() const {
+        return nome;
+    }
+
+    int getIdade() const {
+        return idade;
+    }
+};
+
+// Classe Protagonista (herda de Pessoa)
+class Protagonista : public Pessoa {
+private:
+    int nivel;
+
+public:
+    void definirDados(string nome, int idade, int nivel) {
+        setNome(nome);
+        setIdade(idade);
+        this->nivel = nivel;
+    }
+
+    void exibirDados() const {
+        cout << "Protagonista" << endl;
+        cout << "Nome: " << getNome() << endl;
+        cout << "Idade: " << getIdade() << endl;
+        cout << "Nível: " << nivel << endl;
+        cout << "------------------------" << endl;
+    }
+};
+
+// Classe Personagem (herda de Pessoa)
+class Personagem : public Pessoa {
+private:
+    int rank; // varia de 0 a 10
+
+public:
+    void definirDados(string nome, int idade, int rank) {
+        setNome(nome);
+        setIdade(idade);
+        this->rank = rank;
+    }
+
+    void exibirDados() const {
+        cout << "Personagem" << endl;
+        cout << "Nome: " << getNome() << endl;
+        cout << "Idade: " << getIdade() << endl;
+        cout << "Rank: " << rank << endl;
+        cout << "------------------------" << endl;
+    }
+};
+
+int main() {
+    // Criando o protagonista
+    Protagonista protagonista;
+    protagonista.definirDados("Yu", 17, 10);
+
+    // Criando um personagem aliado
+    Personagem aliado;
+    aliado.definirDados("Yosuke", 17, 8);
+
+    // Exibindo dados
+    protagonista.exibirDados();
+    aliado.exibirDados();
+
+    return 0;
+}
+
+
+ //exercicio 3
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+// Classe base
+class MembroInatel {
+protected:
+    string nomeCompleto;
+
+public:
+    // Construtor
+    MembroInatel(string nome) {
+        nomeCompleto = nome;
+    }
+
+    // Método virtual
+    virtual void identificar() {
+        cout << "Sou um membro da comunidade Inatel: "
+             << nomeCompleto << "." << endl;
+    }
+
+    // Destrutor virtual
+    virtual ~MembroInatel() {}
+};
+
+// Classe Coordenador
+class Coordenador : public MembroInatel {
+private:
+    string departamento;
+
+public:
+    Coordenador(string nome, string depto)
+        : MembroInatel(nome) {
+        departamento = depto;
+    }
+
+    // Sobrescrita do método
+    void identificar() override {
+        cout << "Sou um coordenador do Inatel: "
+             << nomeCompleto
+             << ". Departamento: "
+             << departamento << "." << endl;
+    }
+};
+
+// Classe Pesquisador
+class Pesquisador : public MembroInatel {
+private:
+    string laboratorio;
+
+public:
+    Pesquisador(string nome, string lab)
+        : MembroInatel(nome) {
+        laboratorio = lab;
+    }
+
+    // Sobrescrita do método
+    void identificar() override {
+        cout << "Sou um pesquisador do Inatel: "
+             << nomeCompleto
+             << ". Laboratório: "
+             << laboratorio << "." << endl;
+    }
+};
+
+int main() {
+    // Criação dos objetos
+    MembroInatel membro("Carlos Silva");
+    Coordenador coordenador("Ana Souza", "Engenharia de Software");
+    Pesquisador pesquisador("Bruno Lima", "Inteligência Artificial");
+
+    // Identificação
+    membro.identificar();
+    coordenador.identificar();
+    pesquisador.identificar();
+
+    return 0;
+}
+
+      //exercicio 4
+      #include <iostream>
+#include <string>
+#include <vector>
+
+using namespace std;
+
+// Classe base
+class MembroConselho {
+protected:
+    string nome;
+
+public:
+    // Construtor
+    MembroConselho(string nome) {
+        this->nome = nome;
+    }
+
+    // Método virtual
+    virtual void saudar() {
+        cout << "Um membro do conselho faz uma reverência silenciosa." << endl;
+    }
+
+    // Destrutor virtual
+    virtual ~MembroConselho() {}
+};
+
+// Classe Anão
+class Anao : public MembroConselho {
+public:
+    Anao(string nome) : MembroConselho(nome) {}
+
+    void saudar() override {
+        cout << "Pela força da montanha, eu sou "
+             << nome << " e honro nosso aço!" << endl;
+    }
+};
+
+// Classe Orc
+class Orc : public MembroConselho {
+public:
+    Orc(string nome) : MembroConselho(nome) {}
+
+    void saudar() override {
+        cout << "Pelo sangue e glória, eu sou "
+             << nome << " e trago a força de minha tribo!" << endl;
+    }
+};
+
+// Classe Draconato
+class Draconato : public MembroConselho {
+public:
+    Draconato(string nome) : MembroConselho(nome) {}
+
+    void saudar() override {
+        cout << "Pelo sopro dos ancestrais, eu sou "
+             << nome << " e falo em nome dos dragões!" << endl;
+    }
+};
+
+int main() {
+    // Lista única de membros do conselho
+    vector<MembroConselho*> conselho;
+
+    // Criando membros de cada raça
+    conselho.push_back(new Anao("Borin"));
+    conselho.push_back(new Orc("Grom"));
+    conselho.push_back(new Draconato("Zaelthor"));
+
+    // Demonstração de polimorfismo
+    for (MembroConselho* membro : conselho) {
+        membro->saudar();
+    }
+
+    // Liberação de memória
+    for (MembroConselho* membro : conselho) {
+        delete membro;
+    }
+
+    return 0;
+}
